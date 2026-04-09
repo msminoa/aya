@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Қамқорлық – Қарттарға Қуаныш</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FDF6ED;
+    --warm1: #E8C9A0;
+    --warm2: #D4956A;
+    --warm3: #B5623E;
+    --warm4: #7A3B2E;
+    --soft-green: #8BAF7C;
+    --soft-green-light: #D6EAC8;
+    --gold: #C9942A;
+    --gold-light: #F5E4B8;
+    --text-dark: #3A2219;
+    --text-mid: #6B4632;
+    --text-light: #A07050;
+    --white: #FFFFFF;
+    --shadow: rgba(120,60,30,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(253,246,237,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--warm1);
+    padding: 0 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--warm3);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .nav-links {
+    display: flex; gap: 0.25rem; list-style: none;
+    flex-wrap: wrap; justify-content: flex-end;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.78rem;
+    color: var(--text-mid);
+    padding: 0.3rem 0.6rem;
+    border-radius: 20px;
+    transition: background 0.2s, color 0.2s;
+    font-weight: 600;
+  }
+  .nav-links a:hover { background: var(--gold-light); color: var(--warm3); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(212,149,106,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(201,148,42,0.13) 0%, transparent 50%),
+      radial-gradient(ellipse at 60% 80%, rgba(139,175,124,0.12) 0%, transparent 50%),
+      var(--cream);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 80px 2rem 3rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-ornament {
+    position: absolute; opacity: 0.07;
+    font-size: 22rem; color: var(--warm2);
+    top: -4rem; right: -6rem; pointer-events: none;
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+    animation: float 8s ease-in-out infinite;
+  }
+  .hero-ornament2 {
+    position: absolute; opacity: 0.05;
+    font-size: 16rem; color: var(--soft-green);
+    bottom: -2rem; left: -4rem; pointer-events: none;
+    font-family: 'Playfair Display', serif;
+    animation: float 10s ease-in-out infinite reverse;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--gold-light);
+    color: var(--gold);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.35rem 1rem;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--warm1);
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    color: var(--warm4);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    animation: fadeUp 0.9s 0.1s ease both;
+  }
+  .hero-title span { color: var(--warm3); }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--text-mid);
+    max-width: 540px;
+    margin: 0 auto 2.5rem;
+    font-weight: 300;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+  .hero-cta {
+    display: inline-block;
+    background: var(--warm3);
+    color: var(--white);
+    text-decoration: none;
+    padding: 0.8rem 2rem;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: background 0.2s, transform 0.15s;
+    animation: fadeUp 1s 0.3s ease both;
+    box-shadow: 0 4px 20px rgba(181,98,62,0.3);
+  }
+  .hero-cta:hover { background: var(--warm4); transform: translateY(-2px); }
+  .scroll-hint {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    font-size: 0.75rem; color: var(--text-light);
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    animation: fadeUp 1s 0.5s ease both;
+  }
+  .scroll-arrow { width: 20px; height: 20px; border-right: 2px solid var(--warm2); border-bottom: 2px solid var(--warm2); transform: rotate(45deg); animation: bounce 1.8s infinite; }
+  @keyframes bounce { 0%,100%{transform:rotate(45deg) translateY(0)} 50%{transform:rotate(45deg) translateY(5px)} }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 1.5rem; }
+  .container { max-width: 900px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--warm3); font-weight: 700; margin-bottom: 0.6rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-label::before { content: ''; display: block; width: 24px; height: 2px; background: var(--warm3); border-radius: 2px; }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    color: var(--warm4); margin-bottom: 1rem; line-height: 1.25;
+  }
+  .section-intro {
+    font-size: 1rem; color: var(--text-mid); max-width: 600px; margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  /* ── MAҢYZ CARDS ── */
+  #manyz { background: var(--white); }
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+  }
+  .card {
+    background: var(--cream);
+    border: 1px solid var(--warm1);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--warm2), var(--gold));
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px var(--shadow); }
+  .card-icon { font-size: 2rem; margin-bottom: 0.75rem; display: block; }
+  .card-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--warm4); margin-bottom: 0.5rem; font-weight: 600; }
+  .card-text { font-size: 0.88rem; color: var(--text-mid); line-height: 1.65; }
+  .stat-pill {
+    display: inline-block; margin-top: 0.75rem;
+    background: var(--gold-light); color: var(--gold);
+    font-size: 0.75rem; font-weight: 700;
+    padding: 0.2rem 0.75rem; border-radius: 20px;
+  }
+
+  /* ── ҚАМҚОРЛЫҚ TIPS ── */
+  #qamqor { background: var(--cream); }
+  .tips-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .tip {
+    display: flex; align-items: flex-start; gap: 0.9rem;
+    background: var(--white);
+    border: 1px solid var(--warm1);
+    border-radius: 14px; padding: 1.1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .tip:hover { border-color: var(--warm2); box-shadow: 0 6px 20px var(--shadow); }
+  .tip-num {
+    flex-shrink: 0; width: 32px; height: 32px;
+    background: var(--warm3); color: var(--white);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: 700;
+  }
+  .tip-text { font-size: 0.88rem; color: var(--text-mid); line-height: 1.6; }
+  .tip-text strong { color: var(--text-dark); display: block; margin-bottom: 0.2rem; font-weight: 600; font-size: 0.92rem; }
+
+  /* ── ЦИТАТАЛАР ── */
+  #quotes { background: var(--warm4); color: var(--white); }
+  #quotes .section-label { color: var(--warm1); }
+  #quotes .section-label::before { background: var(--warm1); }
+  #quotes .section-title { color: var(--gold-light); }
+  #quotes .section-intro { color: rgba(255,255,255,0.7); }
+  .quotes-slider { position: relative; overflow: hidden; border-radius: 20px; }
+  .quotes-track { display: flex; transition: transform 0.5s ease; }
+  .quote-slide {
+    min-width: 100%;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 2.5rem;
+    text-align: center;
+  }
+  .quote-icon { font-size: 2.5rem; opacity: 0.4; margin-bottom: 1rem; display: block; }
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    line-height: 1.6;
+    color: var(--white);
+    margin-bottom: 1.25rem;
+    font-style: italic;
+  }
+  .quote-src { font-size: 0.8rem; color: var(--warm1); font-weight: 600; letter-spacing: 0.08em; }
+  .slider-dots { display: flex; justify-content: center; gap: 8px; margin-top: 1.25rem; }
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: rgba(255,255,255,0.3); border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .dot.active { background: var(--gold-light); transform: scale(1.3); }
+  .slider-btns { display: flex; justify-content: center; gap: 12px; margin-top: 1rem; }
+  .slider-btn {
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+    color: var(--white); border-radius: 50%;
+    width: 38px; height: 38px; cursor: pointer;
+    font-size: 1rem; transition: background 0.2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .slider-btn:hover { background: rgba(255,255,255,0.22); }
+
+  /* ── ХАТ ── */
+  #xat { background: var(--soft-green-light); }
+  #xat .section-title { color: #4A7040; }
+  #xat .section-label { color: var(--soft-green); }
+  #xat .section-label::before { background: var(--soft-green); }
+  .letters-form {
+    background: var(--white);
+    border: 1px solid #B8D9A8;
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2.5rem;
+  }
+  .form-row { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .form-field { flex: 1; min-width: 180px; }
+  .form-field label { display: block; font-size: 0.78rem; font-weight: 700; color: #4A7040; margin-bottom: 0.4rem; letter-spacing: 0.05em; }
+  .form-field input, .form-field textarea {
+    width: 100%;
+    background: var(--soft-green-light);
+    border: 1px solid #B8D9A8;
+    border-radius: 10px;
+    padding: 0.65rem 0.9rem;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    resize: vertical;
+  }
+  .form-field input:focus, .form-field textarea:focus {
+    border-color: var(--soft-green);
+    box-shadow: 0 0 0 3px rgba(139,175,124,0.2);
+  }
+  .form-field textarea { min-height: 110px; }
+  .send-btn {
+    background: var(--soft-green);
+    color: var(--white);
+    border: none; border-radius: 30px;
+    padding: 0.75rem 2rem;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem; font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 4px 16px rgba(139,175,124,0.4);
+  }
+  .send-btn:hover { background: #6D9660; transform: translateY(-2px); }
+  .toast {
+    display: none; background: #4A7040; color: #fff;
+    border-radius: 10px; padding: 0.75rem 1.25rem;
+    font-size: 0.88rem; font-weight: 600; margin-top: 1rem;
+    animation: fadeUp 0.4s ease both;
+  }
+  .letters-wall { display: flex; flex-direction: column; gap: 1rem; }
+  .letter-card {
+    background: var(--white);
+    border: 1px solid #B8D9A8;
+    border-radius: 14px; padding: 1.25rem 1.5rem;
+    animation: fadeUp 0.4s ease both;
+    position: relative;
+  }
+  .letter-card::before {
+    content: '✉';
+    position: absolute; top: 1rem; right: 1.25rem;
+    font-size: 1rem; opacity: 0.25;
+  }
+  .letter-from { font-size: 0.78rem; font-weight: 700; color: var(--soft-green); margin-bottom: 0.4rem; letter-spacing: 0.05em; }
+  .letter-body { font-size: 0.9rem; color: var(--text-mid); line-height: 1.65; }
+  .letter-date { font-size: 0.72rem; color: var(--text-light); margin-top: 0.5rem; }
+  .letters-empty {
+    text-align: center; color: #8BAF7C; font-size: 0.9rem;
+    padding: 2rem; background: var(--white); border-radius: 14px;
+    border: 1px dashed #B8D9A8;
+  }
+  .letters-count {
+    font-size: 0.8rem; color: #4A7040; font-weight: 600;
+    margin-bottom: 1rem; display: flex; align-items: center; gap: 6px;
+  }
+  .count-badge {
+    background: var(--soft-green); color: #fff;
+    font-size: 0.72rem; padding: 1px 8px; border-radius: 20px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--warm4);
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    font-size: 0.85rem;
+  }
+  footer strong { color: var(--gold-light); }
+  .footer-heart { color: var(--warm2); font-size: 1.1rem; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    nav { padding: 0 1rem; }
+    .nav-brand { font-size: 0.95rem; }
+    .nav-links { gap: 0.1rem; }
+    .nav-links a { font-size: 0.7rem; padding: 0.25rem 0.45rem; }
+    section { padding: 3.5rem 1rem; }
+    .form-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">🌿 Қамқорлық</div>
+  <ul class="nav-links">
+    <li><a href="#manyz">Маңызы</a></li>
+    <li><a href="#qamqor">Қамқорлық</a></li>
+    <li><a href="#quotes">Мысалдар</a></li>
+    <li><a href="#xat">Хат жазу</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-ornament">❧</div>
+  <div class="hero-ornament2">✿</div>
+  <div class="hero-badge">Жылылық • Сүйіспеншілік • Құрмет</div>
+  <h1 class="hero-title">Қамқорлық –<br><span>қарттарға қуаныш</span></h1>
+  <p class="hero-sub">Қарт ата-аналарымыз бен аталарымыз – өмір мектебінің ұстаздары. Оларды сүю, бағалау және жылылығымызды жеткізу – ең асыл мейірім.</p>
+  <a href="#manyz" class="hero-cta">Танысайық →</a>
+  <div class="scroll-hint">
+    <span>Төмен жылжы</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- МАҢЫЗЫ -->
+<section id="manyz">
+  <div class="container">
+    <div class="section-label">01 — Маңызы</div>
+    <h2 class="section-title">Қарттардың қоғамдағы маңызы</h2>
+    <p class="section-intro">Қарт адамдар – ұрпақтар арасындағы алтын көпір. Олардың өмір тәжірибесі мен даналығы ешқандай кітапта жазылмаған.</p>
+    <div class="cards-grid">
+      <div class="card">
+        <span class="card-icon">📖</span>
+        <div class="card-title">Өмір тәжірибесі</div>
+        <p class="card-text">70–80 жылдық өмір жолы – тек санмен өлшенбейтін байлық. Қарттар қиыншылық пен қуанышты басынан өткеріп, нағыз даналыққа жеткен жандар.</p>
+        <span class="stat-pill">70+ жыл тәжірибе</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">🌾</span>
+        <div class="card-title">Қоғамға үлес</div>
+        <p class="card-text">Бүгінгі мектептерімізді, ауруханаларымызды, егін далаларымызды салушылар – кешегі жас аталар мен апалар. Олардың еңбегі елімізді тұрғызды.</p>
+        <span class="stat-pill">Ел тарихының куәгерлері</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">🧡</span>
+        <div class="card-title">Тәрбие мектебі</div>
+        <p class="card-text">Қазақ дәстүрі бойынша үлкенді сыйлау – ең қасиетті тәрбие. Баланың мінезі ата-әжесінің тізесінде қалыптасады.</p>
+        <span class="stat-pill">Ұрпақтар жалғасы</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">🔗</span>
+        <div class="card-title">Отбасы ұйтқысы</div>
+        <p class="card-text">Ата-ана мен немере арасындағы байланыс – отбасы берекесінің бастауы. Қарт адам үйде бар болса, үйдің нұры бөлек.</p>
+        <span class="stat-pill">Бірлік символы</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">🗣️</span>
+        <div class="card-title">Ауызша тарих</div>
+        <p class="card-text">Олар тек санасында сақтаған ертегілер, аңыздар, өлеңдер бар. Оларды тыңдаған сайын жаңа дүние ашасыз.</p>
+        <span class="stat-pill">Тірі энциклопедия</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">🌍</span>
+<div class="card-title">Психологиялық тіреу</div>
+        <p class="card-text">Зерттеулер бойынша отбасындағы қарт адам балалардың психологиялық тұрақтылығын арттырады. Олардың қасында болу – жайлылық сезімі.</p>
+        <span class="stat-pill">Ғылыми дәлел</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ҚАМҚОРЛЫҚ -->
+<section id="qamqor">
+  <div class="container">
+    <div class="section-label">02 — Қамқорлық</div>
+    <h2 class="section-title">Қарттарға қалай қамқорлық жасаймыз?</h2>
+    <p class="section-intro">Кішкентай қадамдар – үлкен қуаныш. Мына кеңестер арқылы қарт ата-аналарыңызды бақытты ете аласыз.</p>
+    <div class="tips-list">
+      <div class="tip">
+        <div class="tip-num">1</div>
+        <div class="tip-text"><strong>Жылы сөз айтыңыз</strong>«Сізді сүйемін», «Рахмет» деген сөздер – олар үшін ең үлкен сыйлық. Күнде бір рет жылы сөз айтыңыз.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-num">2</div>
+        <div class="tip-text"><strong>Әңгімелесіп отырыңыз</strong>Телефонды қойып, тек оған ғана назар аударып, шынайы тыңдаңыз. Олар үшін мұның өзі — бақыт.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-num">3</div>
+        <div class="tip-text"><strong>Уақыт бөліңіз</strong>Аптасына бір рет бірге отбасылық ас ішіңіз. Жанасу, бірге болу – жалғыздыққа ең жақсы дәрі.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-num">4</div>
+        <div class="tip-text"><strong>Серуенге шығарыңыз</strong>Таза ауа, жарық күн – денсаулыққа да, көңілге де ем. Ай сайын бірге саябаққа барыңыз.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-num">5</div>
+        <div class="tip-text"><strong>Кітап немесе гүл сыйлаңыз</strong>Туған күнін ұмытпаңыз. Кішкентай сыйлық – «мен сізді есімде ұстаймын» дегеннің белгісі.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-num">6</div>
+        <div class="tip-text"><strong>Дәрі-дәрмегін бақылаңыз</strong>Қарттардың дәрісін уақытында ішуіне, дәрігерге баруына жәрдем беріңіз. Денсаулық – бәрінен артық.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-num">7</div>
+        <div class="tip-text"><strong>Технологияны үйретіңіз</strong>Телефон, бейнебайланыс арқылы балалары мен немерелерімен байланысуды үйрету – оларды дүниеге жақындатады.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-num">8</div>
+        <div class="tip-text"><strong>Өз ойын айтуына мүмкіндік беріңіз</strong>Кеңес сұраңыз, пікірін тыңдаңыз. «Сіздің сөзіңіз маңызды» деп білдіруіңіз – олар үшін ең үлкен құрмет.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ЦИТАТАЛАР / МЫСАЛДАР -->
+<section id="quotes">
+  <div class="container">
+    <div class="section-label">03 — Мысалдар мен нақыл сөздер</div>
+    <h2 class="section-title" style="color:var(--gold-light)">Даналық сөздер</h2>
+    <p class="section-intro">Ұлы жандардың ойлары мен қазақ халқының нақыл сөздері.</p>
+    <div class="quotes-slider">
+      <div class="quotes-track" id="quotesTrack">
+        <div class="quote-slide">
+          <span class="quote-icon">❝</span>
+          <p class="quote-text">«Ата-анаңды сыйлаған – ел сыйлаған, ата-анаңды қор еткен – өзін қор еткен.»</p>
+          <div class="quote-src">— Қазақ халық мақалы</div>
+        </div>
+        <div class="quote-slide">
+          <span class="quote-icon">❝</span>
+          <p class="quote-text">«Жастың күші бар, қарттың ақылы бар. Ақыл күштен артық.»</p>
+          <div class="quote-src">— Қазақ мақалы</div>
+        </div>
+        <div class="quote-slide">
+          <span class="quote-icon">❝</span>
+          <p class="quote-text">«Үлкеннің сөзін тыңдаған – тауды асқан, тыңдамаған – сайға батқан.»</p>
+          <div class="quote-src">— Халық даналығы</div>
+        </div>
+        <div class="quote-slide">
+          <span class="quote-icon">❝</span>
+          <p class="quote-text">«Бастауыш мектеп – ата тізесі, жоғары оқу орны – ананың бесігі.»</p>
+          <div class="quote-src">— Абай Құнанбаев</div>
+        </div>
+        <div class="quote-slide">
+<span class="quote-icon">❝</span>
+          <p class="quote-text">«Қарт адам – жанған шам. Ол жоқ болғанда, үй қараңғы қалады.»</p>
+          <div class="quote-src">— Халық нақыл сөзі</div>
+        </div>
+        <div class="quote-slide">
+          <span class="quote-icon">❝</span>
+          <p class="quote-text">«Ата-анаңа жасаған жақсылығыңды балаларың саған жасайды.»</p>
+          <div class="quote-src">— Шығыс даналығы</div>
+        </div>
+      </div>
+    </div>
+    <div class="slider-btns">
+      <button class="slider-btn" id="prevBtn">‹</button>
+      <button class="slider-btn" id="nextBtn">›</button>
+    </div>
+    <div class="slider-dots" id="sliderDots"></div>
+  </div>
+</section>
+
+<!-- ХАТ ЖАЗУ -->
+<section id="xat">
+  <div class="container">
+    <div class="section-label">04 — Хат жазу</div>
+    <h2 class="section-title">Қарияларға хат жазыңыз</h2>
+    <p class="section-intro" style="color:#4A7040">Жылы сөздеріңізді осында қалдырыңыз. Аты-жөніңізді жазу міндетті емес.</p>
+    <div class="letters-form">
+      <div class="form-row">
+        <div class="form-field">
+          <label>Атыңыз (міндетті емес)</label>
+          <input type="text" id="senderName" placeholder="Мысалы: Айгерім немесе анонимді">
+        </div>
+        <div class="form-field">
+          <label>Кімге арнайсыз?</label>
+          <input type="text" id="senderTo" placeholder="Мысалы: Барлық қарияларға">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field" style="flex: 100%">
+          <label>Хатыңыз ✍️</label>
+          <textarea id="letterBody" placeholder="Жылы сөздеріңізді осында жазыңыз..."></textarea>
+        </div>
+      </div>
+      <button class="send-btn" onclick="sendLetter()">Хат жіберу 💌</button>
+      <div class="toast" id="toast">✅ Хатыңыз жіберілді! Рахмет!</div>
+    </div>
+    <div class="letters-count" id="lettersCount" style="display:none">
+      Жіберілген хаттар <span class="count-badge" id="countBadge">0</span>
+    </div>
+    <div class="letters-wall" id="lettersWall">
+      <div class="letters-empty" id="emptyMsg">
+        💌 Бірінші хатты сіз жіберіңіз! Жылы сөздеріңіз қарияларды қуантады.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Қамқорлық – Қарттарға Қуаныш</strong></p>
+  <p style="margin-top:0.5rem">Бұл сайт қарт ата-аналарымызды сыйлауға, жылылық көрсетуге шақырады. <span class="footer-heart">♥</span></p>
+  <p style="margin-top:0.5rem; font-size:0.78rem">«Үлкенді сыйла – өзің де сыйлы бол»</p>
+</footer>
+
+<script>
+// ─── SLIDER ───────────────────────────────
+const track = document.getElementById('quotesTrack');
+const dotsEl = document.getElementById('sliderDots');
+const slides = track.querySelectorAll('.quote-slide');
+let current = 0;
+let autoTimer;
+
+slides.forEach((_, i) => {
+  const d = document.createElement('button');
+  d.className = 'dot' + (i === 0 ? ' active' : '');
+  d.onclick = () => goTo(i);
+  dotsEl.appendChild(d);
+});
+
+function goTo(n) {
+  current = (n + slides.length) % slides.length;
+  track.style.transform = translateX(-${current * 100}%);
+  dotsEl.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+}
+
+document.getElementById('prevBtn').onclick = () => { goTo(current - 1); resetAuto(); };
+document.getElementById('nextBtn').onclick = () => { goTo(current + 1); resetAuto(); };
+
+function resetAuto() {
+  clearInterval(autoTimer);
+  autoTimer = setInterval(() => goTo(current + 1), 4500);
+}
+autoTimer = setInterval(() => goTo(current + 1), 4500);
+
+// ─── LETTERS ──────────────────────────────
+const STORAGE_KEY = 'qamqorlik_letters';
+
+function loadLetters() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+  catch { return []; }
+}
+
+function saveLetters(arr) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); } catch {}
+}
+
+function renderLetters() {
+  const letters = loadLetters();
+  const wall = document.getElementById('lettersWall');
+  const empty = document.getElementById('emptyMsg');
+  const countEl = document.getElementById('lettersCount');
+const badge = document.getElementById('countBadge');
+
+  if (letters.length === 0) {
+    if (!document.getElementById('emptyMsg')) {
+      wall.innerHTML = '<div class="letters-empty" id="emptyMsg">💌 Бірінші хатты сіз жіберіңіз! Жылы сөздеріңіз қарияларды қуантады.</div>';
+    }
+    countEl.style.display = 'none';
+    return;
+  }
+
+  countEl.style.display = 'flex';
+  badge.textContent = letters.length;
+  wall.innerHTML = '';
+
+  [...letters].reverse().forEach(l => {
+    const el = document.createElement('div');
+    el.className = 'letter-card';
+    const from = l.from ? l.from : 'Анонимді';
+    const to = l.to ?  → ${l.to} : '';
+    el.innerHTML = `
+      <div class="letter-from">${escHtml(from)}${escHtml(to)}</div>
+      <div class="letter-body">${escHtml(l.body)}</div>
+      <div class="letter-date">${l.date}</div>`;
+    wall.appendChild(el);
+  });
+}
+
+function escHtml(s) {
+  return String(s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+function sendLetter() {
+  const body = document.getElementById('letterBody').value.trim();
+  if (!body) {
+    document.getElementById('letterBody').focus();
+    document.getElementById('letterBody').style.borderColor = '#E24B4A';
+    setTimeout(() => document.getElementById('letterBody').style.borderColor = '', 1500);
+    return;
+  }
+  const from = document.getElementById('senderName').value.trim();
+  const to = document.getElementById('senderTo').value.trim();
+  const now = new Date();
+  const date = now.toLocaleDateString('kk-KZ', { year:'numeric', month:'long', day:'numeric', hour:'2-digit', minute:'2-digit' });
+
+  const letters = loadLetters();
+  letters.push({ from, to, body, date });
+  saveLetters(letters);
+
+  document.getElementById('senderName').value = '';
+  document.getElementById('senderTo').value = '';
+  document.getElementById('letterBody').value = '';
+
+  const toast = document.getElementById('toast');
+  toast.style.display = 'block';
+  setTimeout(() => toast.style.display = 'none', 3000);
+
+  renderLetters();
+}
+
+// ─── SCROLL REVEAL ────────────────────────
+function reveal() {
+  document.querySelectorAll('.card, .tip, .letter-card').forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight - 60) {
+      el.style.opacity = '1';
+      el.style.transform = 'translateY(0)';
+    }
+  });
+}
+document.querySelectorAll('.card, .tip').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+});
+window.addEventListener('scroll', reveal);
+setTimeout(reveal, 300);
+
+renderLetters();
+</script>
+</body>
+</html>
